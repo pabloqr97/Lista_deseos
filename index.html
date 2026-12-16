@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi lista de deseos</title>
+<meta name="claude:search" content="Lista de deseos personal, minimalista y con humor para compartir con amigos y familia antes de cumpleaños o Navidad. Abre con una portada con foto y entra a pestañas por categoría (tecnología, nieve, estilo, casa, juegos, libros), cada una con su color y su dibujo, filtrables por presupuesto. Cada regalo enlaza a su tienda online. Estilo limpio tipo Apple, blanco con tintes de color.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbfd,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#a1a1a6);
+--card:light-dark(#fff,#1c1c1e);--line:light-dark(#e5e5ea,#2c2c2e);--glass:light-dark(rgba(251,251,253,.78),rgba(0,0,0,.72));
+--c:#0071e3;--t:light-dark(#eef4ff,#0d1a2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Inter Tight",-apple-system,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.05;font-weight:700}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+[hidden]{display:none!important}
+
+/* ——— Portada ——— */
+#intro{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:48px 0}
+#intro .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;width:100%}
+.hi{font-size:17px;color:var(--mut);margin:0 0 18px;font-weight:500}
+#intro h1{font-size:clamp(44px,7.4vw,84px)}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mut);max-width:30ch;margin:22px 0 32px}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;border:0;cursor:pointer;transition:transform .25s}
+.cta:hover{transform:scale(1.03)}.cta span{transition:transform .25s}.cta:hover span{transform:translateX(4px)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.jump a{min-height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px;font-weight:500;transition:background .2s,color .2s}
+.jump a i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.jump a:hover{background:var(--c);color:#fff;border-color:var(--c)}
+.photo{position:relative;aspect-ratio:4/5;width:min(100%,420px);justify-self:center}
+.photo .frame{position:absolute;inset:0;border-radius:44px;overflow:hidden;background:light-dark(#f0f0f3,#1c1c1e);display:grid;place-items:center;transform:rotate(-3deg);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.ph{text-align:center;color:var(--mut);font-size:15px;padding:20px}
+.ph svg{width:64px;height:64px;display:block;margin:0 auto 10px;opacity:.6}
+.blob{position:absolute;border-radius:50%;animation:float 7s ease-in-out infinite}
+.b1{width:92px;height:92px;background:#0071e3;top:-26px;right:-10px}
+.b2{width:60px;height:60px;background:#ff6b3d;bottom:40px;left:-28px;animation-delay:-2s}
+.b3{width:120px;height:44px;border-radius:999px;background:#ffd60a;bottom:-16px;right:30px;transform:rotate(-12deg);animation-delay:-4s}
+.b4{width:34px;height:34px;background:#34c759;top:38%;right:-22px;animation-delay:-1s}
+@keyframes float{50%{translate:0 -12px}}
+.stamp{position:absolute;left:22px;bottom:22px;font-size:13px;color:var(--mut)}
+
+/* ——— Navegación ——— */
+nav{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.home{font-weight:700;letter-spacing:-.03em;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:999px;font-size:15px;font-weight:500;color:var(--mut);transition:color .2s,background .2s}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+
+/* ——— Cabecera de pestaña ——— */
+.hero{background:var(--t);transition:background .5s}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-block:56px 44px}
+.hero h2{font-size:clamp(40px,6vw,68px)}
+.hero h2 em{font-style:normal;color:var(--c)}
+.hero p{margin:14px 0 0;color:var(--mut);font-size:19px;max-width:40ch}
+.glyph{width:clamp(110px,16vw,180px);color:var(--c)}
+.glyph svg{width:100%;height:auto;display:block}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:16px;background:light-dark(#ececf0,#1c1c1e);margin-top:28px}
+.seg button{border:0;background:none;min-height:40px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:500;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+
+/* ——— Tarjetas ——— */
+main .wrap{padding-block:36px 72px}
+.count{color:var(--mut);font-size:15px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 24px 48px -24px rgba(0,0,0,.28)}
+.card:focus-visible,.tabs a:focus-visible,.seg button:focus-visible,.cta:focus-visible,.jump a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.art{aspect-ratio:16/10;background:var(--t);color:var(--c);display:grid;place-items:center;position:relative}
+.art svg{width:42%;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .art svg{transform:scale(1.08) rotate(4deg)}
+.art.pic{background:#fff}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:18px 24px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .art img{transform:scale(1.05) rotate(-1.5deg)}
+.heart{box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.heart{position:absolute;top:14px;left:14px;background:var(--card);color:var(--ink);font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kicker{font-size:13px;font-weight:600;color:var(--c)}
+.card h3{font-size:22px;letter-spacing:-.025em;line-height:1.15}
+.note{color:var(--mut);font-size:15px;margin:0}
+.foot{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.price{font-size:20px;font-weight:600}
+.shop{font-size:15px;font-weight:500;color:var(--c);display:flex;align-items:center;gap:6px}
+.shop span{transition:transform .25s}.card:hover .shop span{transform:translate(3px,-3px)}
+.empty{padding:56px 0;color:var(--mut);font-size:19px}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{padding-block:24px}
+
+@media(max-width:760px){
+ #intro .wrap{grid-template-columns:1fr;gap:40px}
+ .photo{width:min(78%,320px);order:-1}
+ .hero .wrap{grid-template-columns:1fr;padding-block:40px 32px}
+ .glyph{display:none}
+ .home{display:none}.tabs{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="intro">
+ <div class="wrap">
+  <div>
+   <p class="hi" id="hiName"></p>
+   <h1>Sé que me quieres. Ahora demuéstralo.</h1>
+   <p class="lead">Me paso el día diciéndole a las marcas qué tienen que publicar, así que he hecho lo mismo conmigo. Todo ordenado por tema y por lo que te quieras rascar el bolsillo. Un clic y estás en la tienda. Cero excusas.</p>
+   <a class="cta" href="#todo">Ver qué me pido <span aria-hidden="true">→</span></a>
+   <div class="jump" id="jump"></div>
+  </div>
+  <div class="photo">
+   <span class="blob b1"></span><span class="blob b2"></span><span class="blob b4"></span>
+   <div class="frame" id="frame">
+    <div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="32" cy="24" r="11"/><path d="M12 56c3-11 11-17 20-17s17 6 20 17"/></svg>Aquí irá tu foto</div>
+   </div>
+   <span class="blob b3"></span>
+  </div>
+ </div>
+ <p class="stamp">Actualizada en diciembre de 2026 · Spoiler: los calcetines no están en la lista.</p>
+</section>
+
+<div id="app" hidden>
+ <nav><div class="wrap">
+  <a class="home" href="#inicio">Mi lista</a>
+  <div class="tabs" id="tabs"></div>
+ </div></nav>
+ <header class="hero"><div class="wrap">
+  <div>
+   <h2 id="hTitle"></h2>
+   <p id="hText"></p>
+   <div class="seg" id="seg" role="group" aria-label="Presupuesto"></div>
+  </div>
+  <div class="glyph" id="hGlyph" aria-hidden="true"></div>
+ </div></header>
+ <main><div class="wrap">
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+ </div></main>
+ <footer><div class="wrap">¿Ya lo has comprado? Avísame antes de que otro te pise el regalo. Y no, el ticket regalo no es opcional. · Precios a 16 de diciembre de 2026: las tiendas los cambian cuando les da la gana.</div></footer>
+</div>
+
+<script>
+{
+// ✏️ Tu nombre y tu foto (pon el archivo junto a esta página, p. ej. "foto.jpg")
+const NAME="Pablo", PHOTO="img/pablo-esquiando.webp";
+
+// ✏️ Tu lista. cat = id de categoría · price en € · fav:true = me haría especial ilusión · img opcional
+const items=[
+ {name:"Apple Magic Keyboard con Touch ID",price:164,cat:"tech",shop:"Amazon",img:"img/magic-keyboard.webp",note:"Distribución en español, que la ñ no se negocia. Desbloquear con el dedo es de las pocas cosas que me hacen sentir en el futuro."},
+ {name:"Apple Magic Trackpad",price:139,cat:"tech",shop:"Amazon",img:"img/magic-trackpad.webp",note:"En blanco, el de 139 €. Pareja oficial del Magic Keyboard: si cae uno, que caiga el otro."},
+ {name:"Silla Herman Miller Aeron",price:1927,cat:"tech",shop:"Herman Miller",url:"https://esstore.hermanmiller.com/products/aeron-office-chair?variant=58743773888886",img:"img/aeron.webp",note:"Grafito, talla B. Sé lo que cuesta. Es para hacer una vaca entre todos. Mi espalda y yo os lo agradeceremos doce años, que es lo que dura la garantía."},
+ {name:"BALOLO Setup Cockpit Large",price:199.9,cat:"tech",shop:"BALOLO",url:"https://www.balolo.de/en/products/setup-cockpit-large?variant=39735791812683",img:"img/balolo-cockpit.webp",note:"Talla Large, en roble. Elevador de madera para dos monitores: el setup pasa de escritorio a cabina de piloto.",fav:true},
+ {name:"Filtro de estrella variable K&F Concept",price:29.32,cat:"tech",shop:"Amazon",img:"img/kf-filtro.webp",note:"Tamaño 67 mm, ojo. Para que cada farola parezca un videoclip de los 2000."},
+ {name:"Apple HomePod mini",price:169,cat:"tech",shop:"Apple",url:"https://www.apple.com/es/shop/buy-homepod/homepod-mini",img:"img/homepod-mini.webp",note:"El color lo eliges tú, me fío. Una bola que suena a fiesta y me ahorra pelearme con el Bluetooth cada mañana."},
+ {name:"DJI Osmo Nano 4K · pack estándar 128 GB",price:349,cat:"nieve",shop:"Amazon",img:"img/dji-osmo-nano.webp",note:"Magnética y diminuta: va al casco y graba la bajada entera. Las caídas también, por desgracia.",fav:true},
+ {name:"Cafetera portátil OutIn Nano",price:119.99,cat:"nieve",shop:"Amazon",img:"img/outin-nano.webp",note:"Color Space Gray. Un espresso decente a pie de pista. Lo que viene siendo tener prioridades."},
+ {name:"Kettlebell Domyos 24 kg",price:84.99,cat:"nieve",shop:"Decathlon",url:"https://www.decathlon.es/es/p/kettlebell-pesa-rusa-24-kg-cross-training-musculacion-corength/152891/c1m8363092",img:"img/kettlebell.webp",note:"La de 24 kg, ojo al elegir peso. Pretemporada en casa: piernas de esquiador sin pisar el gimnasio."},
+ {name:"Paco Rabanne 1 Million Parfum 50 ml",price:77.22,cat:"estilo",shop:"Amazon",img:"img/one-million.webp",note:"Ojo: el Parfum, no la Eau de Toilette. Huele a millón aunque la cuenta diga otra cosa."},
+ {name:"Organizador de llaves Spigen Valentinus",price:18.89,cat:"estilo",shop:"Amazon",url:"https://www.amazon.es/dp/B09W2C4WC3",img:"img/spigen.webp",note:"En negro. Para dejar de sonar como un carcelero cada vez que ando."},
+ {name:"Cazadora piel ante cuello contraste · Zara",price:99.95,cat:"estilo",shop:"Zara",url:"https://www.zara.com/es/es/cazadora-piel-ante-cuello-contraste-p08281114.html?v1=557355983",img:"img/zara-cazadora-contraste.webp",note:"Talla M, en marrón. Ante con el cuello a contraste: el punto justo entre «voy arreglado» y «no me he esforzado nada»."},
+ {name:"Cazadora regular fit piel ante · Zara",price:129,cat:"estilo",shop:"Zara",url:"https://www.zara.com/es/es/cazadora-regular-fit-piel-ante-p03833430.html?v1=551116302",img:"img/zara-cazadora-tostado.webp",note:"Talla M, en tostado. Sí, son dos cazadoras de ante. Una por cada estado de ánimo, y los dos son otoño."},
+ {name:"Jersey relaxed fit soft · Zara",price:29.95,cat:"estilo",shop:"Zara",url:"https://www.zara.com/es/es/jersey-estructura-soft-p05755315.html?v1=605305877",img:"img/zara-jersey-soft.webp",note:"Talla M, en negro. Suave, holgado y pega con todo, incluidas las dos cazadoras de arriba."},
+ {name:"Bota chelsea piel · Zara",price:49.95,cat:"estilo",shop:"Zara",url:"https://www.zara.com/es/es/bota-chelsea-piel-p12007820.html?v1=557338861",img:"img/zara-chelsea.webp",note:"Talla 41 o 42, en marrón, serraje. Sin cordones, porque a las ocho de la mañana no estoy para nudos."},
+ {name:"Juego de noche botella y vaso",price:19.99,cat:"casa",shop:"Zara Home",url:"https://www.zarahome.com/es/juego-de-noche-botella-y-vaso-l46166414?colorId=990",img:"img/zarahome-botella.webp",note:"En transparente. Para la mesita de noche y dejar de beber de la botella a las 3 de la mañana como un animal."},
+ {name:"Cafetera De'Longhi La Specialista Arte",price:348.99,cat:"casa",shop:"Amazon",img:"img/delonghi.webp",note:"Modelo EC9155.MB, en negro. Molinillo integrado y espumador: barista en casa, cero colas.",fav:true},
+ {name:"Café San Isidro Blend · Hola Coffee",price:52,cat:"casa",shop:"Hola Coffee",url:"https://hola.coffee/collections/compra-recurrente/products/san-isidro-blend?variant=50670629257544",img:"img/hola-san-isidro.webp",note:"1 kg, en grano. Gasolina de especialidad para la De'Longhi. Dicen que sabe a cereza negra y frutos secos; yo asiento como si lo notara."},
+ {name:"Leyendas Pokémon Z-A",price:null,cat:"juegos",shop:"Amazon",img:"img/pokemon-za.webp",note:"Edición física para Switch 1. Ahora mismo está más caro de lo normal, así que sin prisa."},
+ {name:"Leyendas Pokémon: Arceus",price:49.99,cat:"juegos",shop:"Amazon",img:"img/pokemon-arceus.webp",note:"Switch, edición física. Sí, todos los de esta pestaña son Pokémon. No me arrepiento de nada."},
+ {name:"Pokémon Escarlata",price:41.24,cat:"juegos",shop:"Amazon",img:"img/pokemon-escarlata.webp",note:"Switch, edición física. Escarlata, no Púrpura. Esto es importante."},
+ {name:"Pokémon Espada",price:48.99,cat:"juegos",shop:"Amazon",img:"img/pokemon-espada.webp",note:"Switch, edición física. Espada, no Escudo. Esto también es importante."},
+ {name:"Smiski At Work · figura sorpresa",price:25,cat:"juegos",shop:"Amazon",img:"img/smiski.webp",note:"Caja ciega: no sabes cuál toca. Brilla en la oscuridad y trabaja más que muchos. Ojo, que ahora llega después de Navidad."},
+ {name:"Caja de Entrenador Élite Pokémon Megaevolución-Dominio Delta",price:76.95,cat:"juegos",shop:"Amazon",img:"img/pokemon-dominio-delta.webp",note:"9 sobres, carta promo y accesorios. Abrir sobres es el único deporte de riesgo que practico sin casco."},
+ {name:"Kindle 16 GB",price:124,cat:"libros",shop:"Amazon",img:"img/kindle.webp",note:"Color grafito, versión con publicidad. Para leer en el sofá sin que el móvil me abduzca."},
+ {name:"El cerebro de la gente con suerte · Nobuko Nakano",price:19.85,cat:"libros",shop:"Amazon",img:"img/libro-suerte.webp",note:"Tapa blanda. Si me lo regalas, la suerte ya empieza a funcionar."}
+];
+
+const G={
+ all:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="40" width="68" height="46" rx="6"/><path d="M10 40h80v-12H10zM50 28v58"/><path d="M50 28c-8-16-28-16-25-4 2 7 15 6 25 4zM50 28c8-16 28-16 25-4-2 7-15 6-25 4z"/></svg>',
+ tech:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><rect x="14" y="22" width="72" height="48" rx="7"/><path d="M38 84h24M50 70v14"/><circle cx="50" cy="46" r="4" fill="currentColor"/></svg>',
+ nieve:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 82 38 30l14 22 10-14 30 44z"/><path d="m31 42 7 6 7-6"/><circle cx="76" cy="22" r="8"/></svg>',
+ juegos:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="50" r="36"/><path d="M14 50h72"/><circle cx="50" cy="50" r="10" fill="var(--t)"/></svg>',
+ estilo:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M36 16 14 30l8 16 10-5v43h36V41l10 5 8-16-22-14c-2 7-7 11-14 11s-12-4-14-11z"/></svg>',
+ casa:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M16 46 50 18l34 28v38H16z"/><path d="M42 84V62a8 8 0 0 1 16 0v22"/></svg>',
+ exp:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 32h76v12a8 8 0 0 0 0 16v12H12V60a8 8 0 0 0 0-16z"/><path d="M64 32v40" stroke-dasharray="4 7"/><path d="m36 44 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>',
+ libros:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 28c-10-8-24-9-36-6v56c12-3 26-2 36 6 10-8 24-9 36-6V22c-12-3-26-2-36 6zM50 28v56"/></svg>'
+};
+const cats=[
+ {id:"todo",key:"all",name:"Todo",title:"Todo. Sin <em>filtros.</em>",text:"Para indecisos y para los que se acuerdan el 24 de diciembre a las ocho de la tarde.",c:"#1d1d1f",t:"light-dark(#f2f2f5,#141416)"},
+ {id:"tecnologia",key:"tech",name:"Tecnología",title:"Upgrade al <em>setup.</em>",text:"Mi escritorio es un proyecto que nunca se termina. Tú solo tienes que subirlo de nivel.",c:"#0071e3",t:"light-dark(#eaf3ff,#0b1a2e)"},
+ {id:"nieve",key:"nieve",name:"Nieve",title:"Si no estoy, estoy <em>esquiando.</em>",text:"Entre semana la nieve es mi trabajo. El fin de semana, también, pero con forfait. Todo lo que me lleve a la montaña o me deje las piernas a punto para ella.",c:"#00a3c4",t:"light-dark(#e6f8fc,#05202a)"},
+ {id:"estilo",key:"estilo",name:"Estilo",title:"Para ir <em>presentable.</em>",text:"Oler bien y no perder las llaves. Mis dos grandes metas de adulto.",c:"#e2552d",t:"light-dark(#fff0ea,#2a140d)"},
+ {id:"casa",key:"casa",name:"Casa",title:"Hacer <em>hogar.</em>",text:"Cosas para que mi piso parezca de alguien que tiene la vida resuelta. Empezando por el café.",c:"#1f9d55",t:"light-dark(#eaf7ef,#0c2116)"},
+ {id:"juegos",key:"juegos",name:"Juegos",title:"Hazte con <em>todos.</em>",text:"Literal. Mi niño interior tiene una lista y no piensa negociarla.",c:"#e0a100",t:"light-dark(#fff8e0,#241c04)"},
+ {id:"libros",key:"libros",name:"Libros",title:"Para leer <em>despacio.</em>",text:"Para cuando por fin suelte el móvil. Algún día pasará.",c:"#8e44ef",t:"light-dark(#f4edff,#1c1030)"},
+ {id:"experiencias",key:"exp",name:"Experiencias",title:"Planes, no <em>cosas.</em>",text:"Lo que se vive no ocupa sitio en el armario. Puntos extra si el plan te incluye.",c:"#d6336c",t:"light-dark(#ffeef4,#2a0b17)"}
+].filter(c=>c.key==="all"||items.some(i=>i.cat===c.key));
+const budgets=[
+ {id:"all",label:"Me da igual el precio",min:0,max:Infinity},
+ {id:"25",label:"Detallito · hasta 25 €",min:0,max:25},
+ {id:"50",label:"Quedas bien · 25–50 €",min:25.01,max:50},
+ {id:"100",label:"Me quieres · 50–100 €",min:50.01,max:100},
+ {id:"250",label:"Me quieres mucho · 100–250 €",min:100.01,max:250},
+ {id:"max",label:"Somos familia · +250 €",min:250.01,max:Infinity}
+];
+let bSel="all";
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=n=>n.toLocaleString("es-ES",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2,useGrouping:"always"})+" €";
+const catOf=k=>cats.find(c=>c.key===k)||cats[0];
+
+$("hiName").textContent="Lista de deseos · v2026 · changelog: más caprichos";
+if(PHOTO)$("frame").innerHTML=`<img src="${esc(PHOTO)}" alt="${esc(NAME)}">`;
+$("jump").innerHTML=cats.slice(1).map(c=>`<a href="#${c.id}" style="--c:${c.c}"><i></i>${c.name}</a>`).join("");
+
+function card(i){
+ const c=catOf(i.cat),u=i.url||"https://www.amazon.es/s?k="+encodeURIComponent(i.name);
+ return `<a class="card" href="${esc(u)}" target="_blank" rel="noopener" style="--c:${c.c};--t:${c.t}">
+  <div class="art${i.img?" pic":""}">${i.img?`<img src="${esc(i.img)}" alt="">`:G[c.key]}${i.fav?'<span class="heart">♥ Esto sí que sí</span>':""}</div>
+  <div class="body">
+   <span class="kicker">${c.name}</span>
+   <h3>${esc(i.name)}</h3>
+   ${i.note?`<p class="note">${esc(i.note)}</p>`:""}
+   <div class="foot"><span class="price">${i.price==null?"Ver precio":eur(i.price)}</span><span class="shop">${esc(i.shop)} <span aria-hidden="true">↗</span></span></div>
+  </div></a>`;
+}
+
+function show(){
+ const h=location.hash.slice(1);
+ const cat=cats.find(c=>c.id===h);
+ const intro=!cat;
+ $("intro").hidden=!intro;$("app").hidden=intro;
+ if(intro)return;
+ document.documentElement.style.setProperty("--c",cat.c);
+ document.documentElement.style.setProperty("--t",cat.t);
+ $("tabs").innerHTML=cats.map(c=>`<a href="#${c.id}"${c===cat?' aria-current="page"':""}>${c.name}</a>`).join("");
+ $("hTitle").innerHTML=cat.title;$("hText").textContent=cat.text;$("hGlyph").innerHTML=G[cat.key];
+ $("seg").innerHTML=budgets.map(b=>`<button data-b="${b.id}" aria-pressed="${b.id===bSel}">${b.label}</button>`).join("");
+ const b=budgets.find(x=>x.id===bSel);
+ const list=items.filter(i=>(cat.key==="all"||i.cat===cat.key)&&(b.id==="all"||(i.price!=null&&i.price>=b.min&&i.price<=b.max)))
+  .sort((a,z)=>(z.fav|0)-(a.fav|0)||(a.price??1e9)-(z.price??1e9));
+ $("count").textContent=list.length===1?"1 capricho":`${list.length} caprichos`;
+ $("grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">Aquí no hay nada. Sube un poco el presupuesto, que no muerde.</p>';
+ $("tabs").querySelector("[aria-current]")?.scrollIntoView({inline:"center",block:"nearest"});
+}
+$("seg").addEventListener("click",e=>{const t=e.target.closest("button");if(t){bSel=t.dataset.b;show()}});
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});
+show();
+}
+</script>
+</body>
+</html>

@@ -45,7 +45,7 @@ button{font:inherit;color:inherit}
 .b3{width:120px;height:44px;border-radius:999px;background:#ffd60a;bottom:-16px;right:30px;transform:rotate(-12deg);animation-delay:-4s}
 .b4{width:34px;height:34px;background:#34c759;top:38%;right:-22px;animation-delay:-1s}
 @keyframes float{50%{translate:0 -12px}}
-.stamp{position:absolute;left:22px;bottom:22px;font-size:13px;color:var(--mut)}
+.stamp{margin:22px 0 0;font-size:13px;color:var(--mut)}
 
 /* ——— Navegación ——— */
 nav{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
@@ -130,10 +130,10 @@ footer .wrap{padding-block:24px}
 <section id="intro">
  <div class="wrap">
   <div>
-   <p class="hi" id="hiName"></p>
    <h1>Sé que me quieres. Ahora demuéstralo.</h1>
-   <p class="lead">Me paso el día diciéndole a las marcas qué tienen que publicar, así que he hecho lo mismo conmigo. Todo ordenado por tema y por lo que te quieras rascar el bolsillo. Un clic y estás en la tienda. Cero excusas.</p>
+   <p class="lead">Te lo he puesto fácil: todo ordenado por tema y por lo que te quieras rascar el bolsillo. Un clic y estás en la tienda. Cero excusas.</p>
    <a class="cta" href="#todo">Ver qué me pido <span aria-hidden="true">→</span></a>
+   <p class="stamp">Actualizada en diciembre de 2026 · Spoiler: los calcetines no están en la lista.</p>
   </div>
   <div class="photo">
    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b4"></span>
@@ -143,7 +143,6 @@ footer .wrap{padding-block:24px}
    <span class="blob b3"></span>
   </div>
  </div>
- <p class="stamp">Actualizada en diciembre de 2026 · Spoiler: los calcetines no están en la lista.</p>
 </section>
 
 <div id="app" hidden>
@@ -189,6 +188,11 @@ const items=[
  {name:"Cazadora regular fit piel ante · Zara",price:129,cat:"estilo",shop:"Zara",url:"https://www.zara.com/es/es/cazadora-regular-fit-piel-ante-p03833430.html?v1=551116302",img:"img/zara-cazadora-tostado.webp",note:"Talla M, en tostado. Sí, son dos cazadoras de ante. Una por cada estado de ánimo, y los dos son otoño."},
  {name:"Jersey relaxed fit soft · Zara",price:29.95,cat:"estilo",shop:"Zara",url:"https://www.zara.com/es/es/jersey-estructura-soft-p05755315.html?v1=605305877",img:"img/zara-jersey-soft.webp",note:"Talla M, en negro. Suave, holgado y pega con todo, incluidas las dos cazadoras de arriba."},
  {name:"Bota chelsea piel · Zara",price:49.95,cat:"estilo",shop:"Zara",url:"https://www.zara.com/es/es/bota-chelsea-piel-p12007820.html?v1=557338861",img:"img/zara-chelsea.webp",note:"Talla 41 o 42, en marrón, serraje. Sin cordones, porque a las ocho de la mañana no estoy para nudos."},
+ {name:"Jersey regular fit 100% cashmere · Zara",price:99.95,cat:"estilo",shop:"Zara",url:"https://www.zara.com/es/es/jersey-regular-fit-100-cashmere-p02893300.html?v1=560830070",img:"img/zara-jersey-cashmere.webp",note:"Talla M, en ciruela oscuro. Todo cashmere: te lo pones y ya vas bien vestido sin pensar."},
+ {name:"Cazadora regular fit con lana · Zara",price:59.95,cat:"estilo",shop:"Zara",url:"https://www.zara.com/es/es/cazadora-regular-fit-con-lana-p08281765.html?v1=605254846",img:"img/zara-cazadora-lana.webp",note:"Talla M, en marrón. Lana y cremallera: abriga y queda arreglada a partes iguales."},
+ {name:"Pantalón relaxed fit pliegues · Zara",price:39.95,cat:"estilo",shop:"Zara",url:"https://www.zara.com/es/es/pantalon-relaxed-fit-pliegues-p08281740.html?v1=619018433",img:"img/zara-pantalon-pliegues.webp",note:"Talla M, en negro. Pinzas y caída amplia: elegante sin parecer que voy de boda."},
+ {name:"Jeans tapered wide fit · Zara",price:29.95,cat:"estilo",shop:"Zara",url:"https://www.zara.com/es/es/jeans-tapered-wide-fit-raya-diplomatica-p09794360.html?v1=545474955",img:"img/zara-jeans-tapered.webp",note:"Talla M, en blanco roto. Anchos y por el tobillo, para los días en que me siento valiente."},
+ {name:"Zapato derby piel · Zara",price:59.95,cat:"estilo",shop:"Zara",url:"https://www.zara.com/es/es/zapato-piel-p12473720.html?v1=547541650&v2=2436383",img:"img/zara-zapato-piel.webp",note:"Talla 41 o 42, en gris topo. Derby de serraje para cuando las chelsea pidan descanso."},
  {name:"Juego de noche botella y vaso",price:19.99,cat:"casa",shop:"Zara Home",url:"https://www.zarahome.com/es/juego-de-noche-botella-y-vaso-l46166414?colorId=990",img:"img/zarahome-botella.webp",note:"En transparente. Para la mesita de noche y dejar de beber de la botella a las 3 de la mañana como un animal."},
  {name:"Cafetera De'Longhi La Specialista Arte",price:348.99,cat:"casa",shop:"Amazon",img:"img/delonghi.webp",note:"Modelo EC9155.MB, en negro. Molinillo integrado y espumador: barista en casa, cero colas.",fav:true},
  {name:"Café San Isidro Blend · Hola Coffee",price:52,cat:"casa",shop:"Hola Coffee",url:"https://hola.coffee/collections/compra-recurrente/products/san-isidro-blend?variant=50670629257544",img:"img/hola-san-isidro.webp",note:"1 kg, en grano. Gasolina de especialidad para la De'Longhi. Dicen que sabe a cereza negra y frutos secos; yo asiento como si lo notara."},
@@ -238,7 +242,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const eur=n=>n.toLocaleString("es-ES",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2,useGrouping:"always"})+" €";
 const catOf=k=>cats.find(c=>c.key===k)||cats[0];
 
-$("hiName").textContent="Lista de deseos · v2026 · changelog: más caprichos";
 if(PHOTO)$("frame").innerHTML=`<img src="${esc(PHOTO)}" alt="${esc(NAME)}">`;
 
 function card(i){

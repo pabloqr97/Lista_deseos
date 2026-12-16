@@ -58,16 +58,33 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
 .tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
 
 /* ——— Cabecera de pestaña ——— */
-.hero{background:var(--t);transition:background .5s}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-block:56px 44px}
-.hero h2{font-size:clamp(40px,6vw,68px)}
+.hero{background:var(--t);transition:background .5s;overflow:hidden}
+.hero .wrap{padding-block:52px 40px}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.tile{position:relative;width:96px;height:96px;border-radius:28px;background:var(--c);color:#fff;display:grid;place-items:center;transform:rotate(-6deg);box-shadow:0 18px 36px -18px var(--c);transition:background .5s}
+.tile svg{width:58%;height:auto}
+.tile::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#ffd60a;top:-6px;right:-6px;animation:float 6s ease-in-out infinite}
+.hero h2{font-size:clamp(40px,6vw,72px);max-width:16ch}
 .hero h2 em{font-style:normal;color:var(--c)}
-.hero p{margin:14px 0 0;color:var(--mut);font-size:19px;max-width:40ch}
-.glyph{width:clamp(110px,16vw,180px);color:var(--c)}
-.glyph svg{width:100%;height:auto;display:block}
-.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:16px;background:light-dark(#ececf0,#1c1c1e);margin-top:28px}
-.seg button{border:0;background:none;min-height:40px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:500;color:var(--mut);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.hero.all h2 em{background:linear-gradient(90deg,#0071e3,#00a3c4,#1f9d55,#e0a100,#e2552d,#d6336c,#8e44ef);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:16px 0 0;color:var(--mut);font-size:19px;max-width:46ch}
+.blab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:40px 0 14px}
+.blab b{font-size:15px;font-weight:600}
+.blab span{font-size:14px;color:var(--mut)}
+.seg{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:22px;margin:0 -22px;padding:4px 22px 10px}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 150px;scroll-snap-align:start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:16px 18px 15px;cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:transform .25s,background .25s,border-color .25s,box-shadow .25s}
+.seg button:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(0,0,0,.35)}
+.seg .lv{font-size:14px;line-height:20px;letter-spacing:2px;color:var(--c);margin-bottom:6px;height:20px;transition:color .25s}
+.seg .lv i{font-style:normal;opacity:.22}
+.seg .lv .inf{font-size:24px;font-weight:600;letter-spacing:0}
+.seg .bn{font-size:17px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.seg .br{font-size:14px;color:var(--mut);white-space:nowrap}
+.seg .bc{font-size:12px;color:var(--mut);margin-top:6px}
+.seg button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 14px 28px -16px var(--c)}
+.seg button[aria-pressed=true] .lv,.seg button[aria-pressed=true] .br,.seg button[aria-pressed=true] .bc{color:#fff}
+.seg button[aria-pressed=true] .lv i{opacity:.4}
+.seg button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
 
 /* ——— Tarjetas ——— */
 main .wrap{padding-block:36px 72px}
@@ -99,8 +116,10 @@ footer .wrap{padding-block:24px}
 @media(max-width:760px){
  #intro .wrap{grid-template-columns:1fr;gap:40px}
  .photo{width:min(78%,320px);order:-1}
- .hero .wrap{grid-template-columns:1fr;padding-block:40px 32px}
- .glyph{display:none}
+ .hero .wrap{padding-block:36px 28px}
+ .head{grid-template-columns:1fr;gap:22px}
+ .tile{width:68px;height:68px;border-radius:20px}
+ .seg button{flex-basis:138px}
  .home{display:none}.tabs{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -134,12 +153,12 @@ footer .wrap{padding-block:24px}
   <div class="tabs" id="tabs"></div>
  </div></nav>
  <header class="hero"><div class="wrap">
-  <div>
-   <h2 id="hTitle"></h2>
-   <p id="hText"></p>
-   <div class="seg" id="seg" role="group" aria-label="Presupuesto"></div>
+  <div class="head">
+   <div class="tile" id="hGlyph" aria-hidden="true"></div>
+   <div><h2 id="hTitle"></h2><p id="hText"></p></div>
   </div>
-  <div class="glyph" id="hGlyph" aria-hidden="true"></div>
+  <div class="blab"><b>¿Cuánto me quieres?</b><span>Elige presupuesto</span></div>
+  <div class="seg" id="seg" role="group" aria-label="Presupuesto"></div>
  </div></header>
  <main><div class="wrap">
   <p class="count" id="count"></p>
@@ -161,9 +180,10 @@ const items=[
  {name:"BALOLO Setup Cockpit Large",price:199.9,cat:"tech",shop:"BALOLO",url:"https://www.balolo.de/en/products/setup-cockpit-large?variant=39735791812683",img:"img/balolo-cockpit.webp",note:"Talla Large, en roble. Elevador de madera para dos monitores: el setup pasa de escritorio a cabina de piloto.",fav:true},
  {name:"Filtro de estrella variable K&F Concept",price:29.32,cat:"tech",shop:"Amazon",img:"img/kf-filtro.webp",note:"Tamaño 67 mm, ojo. Para que cada farola parezca un videoclip de los 2000."},
  {name:"Apple HomePod mini",price:169,cat:"tech",shop:"Apple",url:"https://www.apple.com/es/shop/buy-homepod/homepod-mini",img:"img/homepod-mini.webp",note:"El color lo eliges tú, me fío. Una bola que suena a fiesta y me ahorra pelearme con el Bluetooth cada mañana."},
- {name:"DJI Osmo Nano 4K · pack estándar 128 GB",price:349,cat:"nieve",shop:"Amazon",img:"img/dji-osmo-nano.webp",note:"Magnética y diminuta: va al casco y graba la bajada entera. Las caídas también, por desgracia.",fav:true},
- {name:"Cafetera portátil OutIn Nano",price:119.99,cat:"nieve",shop:"Amazon",img:"img/outin-nano.webp",note:"Color Space Gray. Un espresso decente a pie de pista. Lo que viene siendo tener prioridades."},
- {name:"Kettlebell Domyos 24 kg",price:84.99,cat:"nieve",shop:"Decathlon",url:"https://www.decathlon.es/es/p/kettlebell-pesa-rusa-24-kg-cross-training-musculacion-corength/152891/c1m8363092",img:"img/kettlebell.webp",note:"La de 24 kg, ojo al elegir peso. Pretemporada en casa: piernas de esquiador sin pisar el gimnasio."},
+ {name:"DJI Osmo Nano 4K · pack estándar 128 GB",price:349,cat:"tech",shop:"Amazon",img:"img/dji-osmo-nano.webp",note:"Magnética y diminuta: se pega a cualquier sitio y graba sin que nadie se dé cuenta. Contenido asegurado, para bien y para mal.",fav:true},
+ {name:"Cafetera portátil OutIn Nano",price:119.99,cat:"casa",shop:"Amazon",img:"img/outin-nano.webp",note:"Color Space Gray. Un espresso decente en la oficina, en el coche o en mitad de la nada. Lo que viene siendo tener prioridades."},
+ {name:"Kettlebell Domyos 24 kg",price:84.99,cat:"casa",shop:"Decathlon",url:"https://www.decathlon.es/es/p/kettlebell-pesa-rusa-24-kg-cross-training-musculacion-corength/152891/c1m8363092",img:"img/kettlebell.webp",note:"La de 24 kg, ojo al elegir peso. Gimnasio en el salón y sin pagar cuota."},
+ {name:"Guantes interiores DotKnit Summit · The North Face",price:52,cat:"nieve",shop:"The North Face",url:"https://www.thenorthface.com/es-es/p/bolsos-and-equipamiento-211747/guantes-interiores-dotknit-summit-NF0A8EDH?color=JK3&size=M",img:"img/tnf-guantes.webp",note:"Talla M, en negro. Van debajo de los guantes gordos: los dedos llegan a la última bajada y aún sirven para el móvil."},
  {name:"Paco Rabanne 1 Million Parfum 50 ml",price:77.22,cat:"estilo",shop:"Amazon",img:"img/one-million.webp",note:"Ojo: el Parfum, no la Eau de Toilette. Huele a millón aunque la cuenta diga otra cosa."},
  {name:"Organizador de llaves Spigen Valentinus",price:18.89,cat:"estilo",shop:"Amazon",url:"https://www.amazon.es/dp/B09W2C4WC3",img:"img/spigen.webp",note:"En negro. Para dejar de sonar como un carcelero cada vez que ando."},
  {name:"Cazadora piel ante cuello contraste · Zara",price:99.95,cat:"estilo",shop:"Zara",url:"https://www.zara.com/es/es/cazadora-piel-ante-cuello-contraste-p08281114.html?v1=557355983",img:"img/zara-cazadora-contraste.webp",note:"Talla M, en marrón. Ante con el cuello a contraste: el punto justo entre «voy arreglado» y «no me he esforzado nada»."},
@@ -173,6 +193,7 @@ const items=[
  {name:"Juego de noche botella y vaso",price:19.99,cat:"casa",shop:"Zara Home",url:"https://www.zarahome.com/es/juego-de-noche-botella-y-vaso-l46166414?colorId=990",img:"img/zarahome-botella.webp",note:"En transparente. Para la mesita de noche y dejar de beber de la botella a las 3 de la mañana como un animal."},
  {name:"Cafetera De'Longhi La Specialista Arte",price:348.99,cat:"casa",shop:"Amazon",img:"img/delonghi.webp",note:"Modelo EC9155.MB, en negro. Molinillo integrado y espumador: barista en casa, cero colas.",fav:true},
  {name:"Café San Isidro Blend · Hola Coffee",price:52,cat:"casa",shop:"Hola Coffee",url:"https://hola.coffee/collections/compra-recurrente/products/san-isidro-blend?variant=50670629257544",img:"img/hola-san-isidro.webp",note:"1 kg, en grano. Gasolina de especialidad para la De'Longhi. Dicen que sabe a cereza negra y frutos secos; yo asiento como si lo notara."},
+ {name:"Taza térmica TNF x Bialetti",price:55,cat:"casa",shop:"The North Face",url:"https://www.thenorthface.com/es-es/p/bolsos-and-equipamiento-211747/taza-termica-tnf-x-bialetti-NF0A8P15?color=ZU3&size=OS",img:"img/tnf-taza-bialetti.webp",note:"En amarillo Summit Gold. Termo con tacitas apilables dentro: el café de casa, de excursión y para compartir."},
  {name:"Leyendas Pokémon Z-A",price:null,cat:"juegos",shop:"Amazon",img:"img/pokemon-za.webp",note:"Edición física para Switch 1. Ahora mismo está más caro de lo normal, así que sin prisa."},
  {name:"Leyendas Pokémon: Arceus",price:49.99,cat:"juegos",shop:"Amazon",img:"img/pokemon-arceus.webp",note:"Switch, edición física. Sí, todos los de esta pestaña son Pokémon. No me arrepiento de nada."},
  {name:"Pokémon Escarlata",price:41.24,cat:"juegos",shop:"Amazon",img:"img/pokemon-escarlata.webp",note:"Switch, edición física. Escarlata, no Púrpura. Esto es importante."},
@@ -194,7 +215,7 @@ const G={
  libros:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 28c-10-8-24-9-36-6v56c12-3 26-2 36 6 10-8 24-9 36-6V22c-12-3-26-2-36 6zM50 28v56"/></svg>'
 };
 const cats=[
- {id:"todo",key:"all",name:"Todo",title:"Todo. Sin <em>filtros.</em>",text:"Para indecisos y para los que se acuerdan el 24 de diciembre a las ocho de la tarde.",c:"#1d1d1f",t:"light-dark(#f2f2f5,#141416)"},
+ {id:"todo",key:"all",name:"Todo",title:"Todo. Sin <em>filtros.</em>",text:"Para indecisos y para los que se acuerdan el 24 de diciembre a las ocho de la tarde.",c:"#5e5ce6",t:"light-dark(#f2f2f5,#141416)"},
  {id:"tecnologia",key:"tech",name:"Tecnología",title:"Upgrade al <em>setup.</em>",text:"Mi escritorio es un proyecto que nunca se termina. Tú solo tienes que subirlo de nivel.",c:"#0071e3",t:"light-dark(#eaf3ff,#0b1a2e)"},
  {id:"nieve",key:"nieve",name:"Nieve",title:"Si no estoy, estoy <em>esquiando.</em>",text:"Entre semana la nieve es mi trabajo. El fin de semana, también, pero con forfait. Todo lo que me lleve a la montaña o me deje las piernas a punto para ella.",c:"#00a3c4",t:"light-dark(#e6f8fc,#05202a)"},
  {id:"estilo",key:"estilo",name:"Estilo",title:"Para ir <em>presentable.</em>",text:"Oler bien y no perder las llaves. Mis dos grandes metas de adulto.",c:"#e2552d",t:"light-dark(#fff0ea,#2a140d)"},
@@ -204,12 +225,12 @@ const cats=[
  {id:"experiencias",key:"exp",name:"Experiencias",title:"Planes, no <em>cosas.</em>",text:"Lo que se vive no ocupa sitio en el armario. Puntos extra si el plan te incluye.",c:"#d6336c",t:"light-dark(#ffeef4,#2a0b17)"}
 ].filter(c=>c.key==="all"||items.some(i=>i.cat===c.key));
 const budgets=[
- {id:"all",label:"Me da igual el precio",min:0,max:Infinity},
- {id:"25",label:"Detallito · hasta 25 €",min:0,max:25},
- {id:"50",label:"Quedas bien · 25–50 €",min:25.01,max:50},
- {id:"100",label:"Me quieres · 50–100 €",min:50.01,max:100},
- {id:"250",label:"Me quieres mucho · 100–250 €",min:100.01,max:250},
- {id:"max",label:"Somos familia · +250 €",min:250.01,max:Infinity}
+ {id:"all",name:"Me da igual",range:"Todos los precios",lv:0,min:0,max:Infinity},
+ {id:"25",name:"Detallito",range:"Hasta 25 €",lv:1,min:0,max:25},
+ {id:"50",name:"Quedas bien",range:"25–50 €",lv:2,min:25.01,max:50},
+ {id:"100",name:"Me quieres",range:"50–100 €",lv:3,min:50.01,max:100},
+ {id:"250",name:"Me quieres mucho",range:"100–250 €",lv:4,min:100.01,max:250},
+ {id:"max",name:"Somos familia",range:"Más de 250 €",lv:5,min:250.01,max:Infinity}
 ];
 let bSel="all";
 
@@ -244,7 +265,12 @@ function show(){
  document.documentElement.style.setProperty("--t",cat.t);
  $("tabs").innerHTML=cats.map(c=>`<a href="#${c.id}"${c===cat?' aria-current="page"':""}>${c.name}</a>`).join("");
  $("hTitle").innerHTML=cat.title;$("hText").textContent=cat.text;$("hGlyph").innerHTML=G[cat.key];
- $("seg").innerHTML=budgets.map(b=>`<button data-b="${b.id}" aria-pressed="${b.id===bSel}">${b.label}</button>`).join("");
+ document.querySelector(".hero").classList.toggle("all",cat.key==="all");
+ const inCat=items.filter(i=>cat.key==="all"||i.cat===cat.key);
+ const fits=(i,b)=>b.id==="all"||(i.price!=null&&i.price>=b.min&&i.price<=b.max);
+ $("seg").innerHTML=budgets.map(b=>{const n=inCat.filter(i=>fits(i,b)).length;
+  const lv=b.lv?"♥".repeat(b.lv)+"<i>"+"♥".repeat(5-b.lv)+"</i>":"<b class=\"inf\">∞</b>";
+  return `<button data-b="${b.id}" aria-pressed="${b.id===bSel}"${n||b.id===bSel?"":" disabled"}><span class="lv" aria-hidden="true">${lv}</span><span class="bn">${b.name}</span><span class="br">${b.range}</span><span class="bc">${n===1?"1 capricho":n+" caprichos"}</span></button>`}).join("");
  const b=budgets.find(x=>x.id===bSel);
  const list=items.filter(i=>(cat.key==="all"||i.cat===cat.key)&&(b.id==="all"||(i.price!=null&&i.price>=b.min&&i.price<=b.max)))
   .sort((a,z)=>(z.fav|0)-(a.fav|0)||(a.price??1e9)-(z.price??1e9));

@@ -134,7 +134,6 @@ footer .wrap{padding-block:24px}
    <h1>Sé que me quieres. Ahora demuéstralo.</h1>
    <p class="lead">Me paso el día diciéndole a las marcas qué tienen que publicar, así que he hecho lo mismo conmigo. Todo ordenado por tema y por lo que te quieras rascar el bolsillo. Un clic y estás en la tienda. Cero excusas.</p>
    <a class="cta" href="#todo">Ver qué me pido <span aria-hidden="true">→</span></a>
-   <div class="jump" id="jump"></div>
   </div>
   <div class="photo">
    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b4"></span>
@@ -241,7 +240,6 @@ const catOf=k=>cats.find(c=>c.key===k)||cats[0];
 
 $("hiName").textContent="Lista de deseos · v2026 · changelog: más caprichos";
 if(PHOTO)$("frame").innerHTML=`<img src="${esc(PHOTO)}" alt="${esc(NAME)}">`;
-$("jump").innerHTML=cats.slice(1).map(c=>`<a href="#${c.id}" style="--c:${c.c}"><i></i>${c.name}</a>`).join("");
 
 function card(i){
  const c=catOf(i.cat),u=i.url||"https://www.amazon.es/s?k="+encodeURIComponent(i.name);

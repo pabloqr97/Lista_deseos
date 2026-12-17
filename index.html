@@ -89,10 +89,24 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
 /* ——— Tarjetas ——— */
 main .wrap{padding-block:36px 72px}
 .count{color:var(--mut);font-size:15px;margin:0 0 20px}
+.gift{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:0 0 24px}
+.gift .gt{flex:1 1 260px;font-size:15px;color:var(--mut);margin:0}
+.gift .gt b{color:var(--ink);display:block;font-size:17px;margin-bottom:2px}
+.gift input{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 160px;max-width:220px}
+.gbtn{border:0;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;background:var(--ink);color:var(--bg);white-space:nowrap}
+.gbtn.ghost{background:none;color:var(--mut);border:1px solid var(--line)}
+.card-link{display:flex;flex-direction:column;flex:1;color:inherit}
+.claim{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 22px 20px;margin-top:-4px}
+.claim .gbtn{background:var(--c);color:#fff;min-height:40px;font-size:14px}
+.claim .gbtn.ghost{background:none;color:var(--mut)}
+.claim span{font-size:14px;color:var(--mut)}
+.card.taken .art{filter:grayscale(1);opacity:.45}
+.card.taken .card-link{opacity:.75}
+.tag{position:absolute;top:14px;left:14px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
 .card{background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 24px 48px -24px rgba(0,0,0,.28)}
-.card:focus-visible,.tabs a:focus-visible,.seg button:focus-visible,.cta:focus-visible,.jump a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.card-link:focus-visible,.gbtn:focus-visible,.tabs a:focus-visible,.seg button:focus-visible,.cta:focus-visible,.jump a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
 .art{aspect-ratio:16/10;background:var(--t);color:var(--c);display:grid;place-items:center;position:relative}
 .art svg{width:42%;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .card:hover .art svg{transform:scale(1.08) rotate(4deg)}
@@ -166,6 +180,7 @@ footer .wrap{padding-block:24px}
   <div class="seg" id="seg" role="group" aria-label="Presupuesto"></div>
  </div></header>
  <main><div class="wrap">
+  <div class="gift" id="gift" hidden></div>
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
  </div></main>
@@ -263,17 +278,56 @@ const catOf=k=>cats.find(c=>c.key===k)||cats[0];
 
 if(PHOTO)$("frame").innerHTML=`<img src="${esc(PHOTO)}" alt="${esc(NAME)}">`;
 
+const idOf=i=>(i.img||i.name).replace(/^img\//,"").replace(/\.\w+$/,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");
 function card(i){
  const c=catOf(i.cat),u=i.url||"https://www.amazon.es/s?k="+encodeURIComponent(i.name);
- return `<a class="card" href="${esc(u)}" target="_blank" rel="noopener" style="--c:${c.c};--t:${c.t}">
-  <div class="art${i.img?" pic":""}">${i.img?`<img src="${esc(i.img)}" alt="">`:G[c.key]}</div>
+ const id=idOf(i),cl=giftOn&&claims[id];
+ let row="";
+ if(giftOn&&claimsReady){
+  if(!cl)row=`<div class="claim"><span>¿Te lo pido a ti?</span><button class="gbtn" data-claim="${id}">🎁 Lo regalo yo</button></div>`;
+  else if(cl.mine)row=`<div class="claim"><span>✓ Lo regalas tú</span><button class="gbtn ghost" data-unclaim="${id}">Deshacer</button></div>`;
+  else row=`<div class="claim"><span>Ya lo regala ${cl.name?esc(cl.name):"alguien"}. Elige otro 😉</span></div>`;
+ }
+ return `<article class="card${cl&&!cl.mine?" taken":""}" style="--c:${c.c};--t:${c.t}"><a class="card-link" href="${esc(u)}" target="_blank" rel="noopener">
+  <div class="art${i.img?" pic":""}">${i.img?`<img src="${esc(i.img)}" alt="">`:G[c.key]}${cl?`<span class="tag">${cl.mine?"Lo regalas tú":"Pillado"}</span>`:""}</div>
   <div class="body">
    <div class="krow"><span class="kicker">${c.name}</span>${i.fav?'<span class="heart">♥ Esto sí que sí</span>':""}</div>
    <h3>${esc(i.name)}</h3>
    ${i.note?`<p class="note">${esc(i.note)}</p>`:""}
    <div class="foot"><span class="price">${i.price==null?"Ver precio":eur(i.price)}</span><span class="shop">${esc(i.shop)} <span aria-hidden="true">↗</span></span></div>
-  </div></a>`;
+  </div></a>${row}</article>`;
 }
+
+/* ——— Modo regalo: quién regala qué ——— */
+const CLAIMS_URL="";
+let giftOn=false,claims={},claimsReady=false;
+try{giftOn=localStorage.getItem("giftOn")==="1"}catch(e){}
+const store={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let token=store.get("giftToken");if(!token){token=Math.random().toString(36).slice(2)+Date.now().toString(36);store.set("giftToken",token)}
+async function api(params){
+ const q=new URLSearchParams({...params,token});
+ const r=await fetch(CLAIMS_URL+"?"+q,{redirect:"follow"});const j=await r.json();
+ claims=j.claims||{};claimsReady=true;
+}
+function renderGift(){
+ const g=$("gift");if(!CLAIMS_URL){g.hidden=true;return}
+ g.hidden=false;
+ g.innerHTML=giftOn
+  ?`<p class="gt"><b>Modo regalo activado 🎁</b>${claimsReady?"Pulsa «Lo regalo yo» en lo que vayas a comprar y desaparecerá para los demás.":"Cargando qué está pillado…"}</p><input id="gname" placeholder="Tu nombre (opcional)" maxlength="40" value="${esc(store.get("giftName"))}"><button class="gbtn ghost" data-gift="off">Salir</button>`
+  :`<p class="gt"><b>¿Me vas a regalar algo?</b>Activa el modo regalo para ver qué está pillado y apuntarte. Pablo, tú ni se te ocurra 🙈</p><button class="gbtn" data-gift="on">Activar modo regalo</button>`;
+}
+async function refresh(){if(!CLAIMS_URL||!giftOn)return;try{await api({action:"list"})}catch(e){claimsReady=false}show()}
+document.addEventListener("click",async e=>{
+ const t=e.target.closest("[data-gift],[data-claim],[data-unclaim]");if(!t)return;
+ if(t.dataset.gift){giftOn=t.dataset.gift==="on";store.set("giftOn",giftOn?"1":"0");if(giftOn&&!claimsReady){show();refresh()}else show();return}
+ t.disabled=true;
+ try{
+  if(t.dataset.claim)await api({action:"claim",id:t.dataset.claim,name:store.get("giftName")});
+  else await api({action:"unclaim",id:t.dataset.unclaim});
+ }catch(err){alert("No se ha podido guardar. Prueba otra vez en un momento.")}
+ show();
+});
+document.addEventListener("input",e=>{if(e.target.id==="gname")store.set("giftName",e.target.value.trim())});
 
 function show(){
  const h=location.hash.slice(1);
@@ -293,14 +347,15 @@ function show(){
   return `<button data-b="${b.id}" aria-pressed="${b.id===bSel}"${n||b.id===bSel?"":" disabled"}><span class="lv" aria-hidden="true">${lv}</span><span class="bn">${b.name}</span><span class="br">${b.range}</span><span class="bc">${n===1?"1 capricho":n+" caprichos"}</span></button>`}).join("");
  const b=budgets.find(x=>x.id===bSel);
  const list=items.filter(i=>(cat.key==="all"||i.cat===cat.key)&&(b.id==="all"||(i.price!=null&&i.price>=b.min&&i.price<=b.max)))
-  .sort((a,z)=>(z.fav|0)-(a.fav|0)||(a.price??1e9)-(z.price??1e9));
+  .sort((a,z)=>(giftOn?(!!(claims[idOf(a)]&&!claims[idOf(a)].mine))-(!!(claims[idOf(z)]&&!claims[idOf(z)].mine)):0)||(z.fav|0)-(a.fav|0)||(a.price??1e9)-(z.price??1e9));
+ renderGift();
  $("count").textContent=list.length===1?"1 capricho":`${list.length} caprichos`;
  $("grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">Aquí no hay nada. Sube un poco el presupuesto, que no muerde.</p>';
  $("tabs").querySelector("[aria-current]")?.scrollIntoView({inline:"center",block:"nearest"});
 }
 $("seg").addEventListener("click",e=>{const t=e.target.closest("button");if(t){bSel=t.dataset.b;show()}});
 addEventListener("hashchange",()=>{show();scrollTo(0,0)});
-show();
+show();refresh();
 }
 </script>
 </body>

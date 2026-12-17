@@ -99,8 +99,8 @@ main .wrap{padding-block:36px 72px}
 .art.pic{background:#fff}
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:18px 24px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .card:hover .art img{transform:scale(1.05) rotate(-1.5deg)}
-.heart{box-shadow:0 1px 6px rgba(0,0,0,.12)}
-.heart{position:absolute;top:14px;left:14px;background:var(--card);color:var(--ink);font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px}
+.krow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.heart{background:var(--c);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
 .kicker{font-size:13px;font-weight:600;color:var(--c)}
 .card h3{font-size:22px;letter-spacing:-.025em;line-height:1.15}
@@ -120,7 +120,14 @@ footer .wrap{padding-block:24px}
  .head{grid-template-columns:1fr;gap:22px}
  .tile{width:68px;height:68px;border-radius:20px}
  .seg button{flex-basis:138px}
- .home{display:none}.tabs{margin-left:0}
+ nav .wrap{gap:10px}
+ .home{flex:none;font-size:15px;padding-right:12px;border-right:1px solid var(--line)}
+ .tabs{margin-left:0;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ .tabs a{padding:0 12px}
+ #intro{padding:72px 0 40px;place-items:start center}
+ .photo .frame{border-radius:36px}
+ .grid{gap:16px}
+ .card h3{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -176,6 +183,7 @@ const items=[
  {name:"Apple Magic Trackpad",price:139,cat:"tech",shop:"Amazon",img:"img/magic-trackpad.webp",note:"En blanco, el de 139 €. Pareja oficial del Magic Keyboard: si cae uno, que caiga el otro."},
  {name:"Silla Herman Miller Aeron",price:1927,cat:"casa",shop:"Herman Miller",url:"https://esstore.hermanmiller.com/products/aeron-office-chair?variant=58743773888886",img:"img/aeron.webp",note:"Grafito, talla B. Sé lo que cuesta. Es para hacer una vaca entre todos. Mi espalda y yo os lo agradeceremos doce años, que es lo que dura la garantía."},
  {name:"BALOLO Setup Cockpit Large",price:199.9,cat:"casa",shop:"BALOLO",url:"https://www.balolo.de/en/products/setup-cockpit-large?variant=39735791812683",img:"img/balolo-cockpit.webp",note:"Talla Large, en roble. Elevador de madera para dos monitores: el setup pasa de escritorio a cabina de piloto.",fav:true},
+ {name:"Movemate Active Standing Board",price:339,cat:"casa",shop:"Movemate",url:"https://www.letsmovemate.com/en-eu/products/movemate-active-standing-board",img:"img/movemate.webp",note:"En abedul natural. Tabla basculante para trabajar de pie sin quedarme quieto como un pasmarote. Mis piernas de esquiador lo agradecen."},
  {name:"Filtro de estrella variable K&F Concept",price:29.32,cat:"tech",shop:"Amazon",img:"img/kf-filtro.webp",note:"Tamaño 67 mm, ojo. Para que cada farola parezca un videoclip de los 2000."},
  {name:"Apple HomePod mini",price:169,cat:"tech",shop:"Apple",url:"https://www.apple.com/es/shop/buy-homepod/homepod-mini",img:"img/homepod-mini.webp",note:"El color lo eliges tú, me fío. Una bola que suena a fiesta y me ahorra pelearme con el Bluetooth cada mañana."},
  {name:"DJI Osmo Nano 4K · pack estándar 128 GB",price:349,cat:"tech",shop:"Amazon",img:"img/dji-osmo-nano.webp",note:"Magnética y diminuta: se pega a cualquier sitio y graba sin que nadie se dé cuenta. Contenido asegurado, para bien y para mal.",fav:true},
@@ -252,9 +260,9 @@ if(PHOTO)$("frame").innerHTML=`<img src="${esc(PHOTO)}" alt="${esc(NAME)}">`;
 function card(i){
  const c=catOf(i.cat),u=i.url||"https://www.amazon.es/s?k="+encodeURIComponent(i.name);
  return `<a class="card" href="${esc(u)}" target="_blank" rel="noopener" style="--c:${c.c};--t:${c.t}">
-  <div class="art${i.img?" pic":""}">${i.img?`<img src="${esc(i.img)}" alt="">`:G[c.key]}${i.fav?'<span class="heart">♥ Esto sí que sí</span>':""}</div>
+  <div class="art${i.img?" pic":""}">${i.img?`<img src="${esc(i.img)}" alt="">`:G[c.key]}</div>
   <div class="body">
-   <span class="kicker">${c.name}</span>
+   <div class="krow"><span class="kicker">${c.name}</span>${i.fav?'<span class="heart">♥ Esto sí que sí</span>':""}</div>
    <h3>${esc(i.name)}</h3>
    ${i.note?`<p class="note">${esc(i.note)}</p>`:""}
    <div class="foot"><span class="price">${i.price==null?"Ver precio":eur(i.price)}</span><span class="shop">${esc(i.shop)} <span aria-hidden="true">↗</span></span></div>

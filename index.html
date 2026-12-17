@@ -299,7 +299,7 @@ function card(i){
 }
 
 /* ——— Modo regalo: quién regala qué ——— */
-const CLAIMS_URL="";
+const CLAIMS_URL="https://script.google.com/macros/s/AKfycbyUiiQYblN1QNOUpn0vOTih1xexX_ruzAv3o7kDpdcLQqWmRO-YCSUsg38b6yJ6lZLt8w/exec";
 let giftOn=false,claims={},claimsReady=false;
 try{giftOn=localStorage.getItem("giftOn")==="1"}catch(e){}
 const store={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};

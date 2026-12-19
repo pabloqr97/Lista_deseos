@@ -143,6 +143,34 @@ footer .wrap{padding-block:24px}
  .grid{gap:16px}
  .card h3{font-size:21px}
 }
+/* ——— Navidad (se activa sola del 1 de diciembre al 6 de enero) ——— */
+.lights{position:absolute;left:0;right:0;top:0;height:46px;pointer-events:none;z-index:3}
+.lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lights path{fill:none;stroke:light-dark(#3a3a3c,#8e8e93);stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.7}
+.bulb{position:absolute;width:9px;height:13px;margin-left:-4.5px;border-radius:45% 45% 50% 50%/40% 40% 60% 60%;background:var(--b);transform-origin:50% -4px;rotate:var(--r);box-shadow:0 0 10px 2px var(--b);animation:twinkle 2.6s ease-in-out infinite;animation-delay:var(--d)}
+.bulb::before{content:"";position:absolute;left:2px;top:-4px;width:5px;height:5px;border-radius:1.5px;background:light-dark(#48484a,#8e8e93)}
+@keyframes twinkle{0%,100%{opacity:1;box-shadow:0 0 12px 3px var(--b)}50%{opacity:.35;box-shadow:0 0 2px 0 var(--b)}}
+.xmas .hero{position:relative}.xmas .b2{display:none}
+.xmas .hero .wrap{padding-top:70px}
+.xmas #intro{padding-top:80px}
+.xtree{position:absolute;left:-46px;bottom:-34px;width:104px;z-index:2;animation:float 8s ease-in-out infinite;animation-delay:-3s;filter:drop-shadow(0 16px 22px rgba(0,0,0,.22))}
+.xtree .tw{animation:twinkle 2.2s ease-in-out infinite;--b:currentColor}
+.xstar{transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.xdeer{position:absolute;top:-74px;left:34px;width:96px;z-index:0;transform:rotate(-8deg);animation:peek 7s ease-in-out infinite}
+.photo .frame{z-index:1}
+@keyframes peek{0%,100%{translate:0 18px}35%,70%{translate:0 0}}
+.nose{animation:nose 1.6s ease-in-out infinite}
+@keyframes nose{50%{fill:#ff8a80;filter:drop-shadow(0 0 6px #ff3b30)}}
+footer{position:relative}
+.xpeek{position:absolute;right:max(22px,calc(50% - 538px));bottom:100%;width:74px;height:52px;overflow:hidden;pointer-events:none}
+.xpeek svg{position:absolute;left:0;top:0;width:74px;animation:peek 9s ease-in-out infinite;animation-delay:-2s}
+@media(max-width:760px){
+ .xtree{width:78px;left:-30px;bottom:-26px}
+ .xdeer{width:76px;top:-52px;left:24px}
+ .xmas #intro{padding-top:96px}
+ .xmas .hero .wrap{padding-top:58px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -245,6 +273,7 @@ const items=[
  {name:"Sobre Pokémon Dominio Delta",price:5.99,cat:"juegos",shop:"El Corte Inglés",url:"https://www.elcorteingles.es/juguetes/A203815948-sobre-enfundado-dominio-delta-de-jcc-pokemon-bandai-modelos-surtidos/",img:"img/pokemon-sobre-dominio-delta.webp",note:"Ojo: es UN solo sobre y el diseño es sorpresa (la foto enseña varios). No es la forma más barata de comprar cartas, pero si no quieres gastar mucho, hace muchísima ilusión."},
  {name:"Sobre Pokémon Chispas Fulgurantes",price:5.99,cat:"juegos",shop:"El Corte Inglés",url:"https://www.elcorteingles.es/juguetes/A200971036-sobre-cartas-pokemon-expansion-chispas-fulgurantes-pokemon-bandai-modelos-surtidos/",img:"img/pokemon-sobre-chispas.webp",note:"Igual que el otro: un único sobre, diseño sorpresa. No sale a cuenta, pero abrirlo ya es medio regalo."},
  {name:"Caja de Entrenador Élite Pokémon Megaevolución-Dominio Delta",price:76.95,cat:"juegos",shop:"Amazon",img:"img/pokemon-dominio-delta.webp",note:"9 sobres, carta promocional y accesorios. Abrir sobres es el único deporte de riesgo que practico sin casco."},
+ {name:"La Cuenta · 2Tomatoes Games",price:17.95,cat:"juegos",shop:"Amazon",img:"img/juego-la-cuenta.webp",note:"Juego de cartas de tapas: vais de bar en bar y gana el que no paga. Partidas de 10-20 minutos y hasta 8 jugadores. Por fin un juego que entrena para la vida real."},
  {name:"Kindle 16 GB · sin publicidad",price:139.99,cat:"libros",shop:"Amazon",img:"img/kindle.webp",note:"Color grafito, versión sin publicidad: que lo único que me interrumpa al leer sea quedarme dormido. Ojo, que ahora llega después de Navidad."},
  {name:"Atlas mundial del café · James Hoffmann",price:35,cat:"libros",shop:"Marcial Pons",url:"https://www.marcialpons.es/libros/atlas-mundial-del-cafe/9791387934064/",img:"img/libro-atlas-cafe.webp",note:"Tapa dura, nueva edición ampliada de 2026. La biblia del café, del gurú de los frikis cafeteros. Material de estudio obligatorio si cae la De'Longhi nueva."},
  {name:"Lo que nunca cambia · Morgan Housel",price:18.9,cat:"libros",shop:"Casa del Libro",url:"https://www.casadellibro.com/libro-lo-que-nunca-cambia/9788408283430/14434112",img:"img/libro-lo-que-nunca-cambia.webp",note:"Tapa blanda. Del autor de «La psicología del dinero»: lecciones que no caducan, sobre dinero y sobre la vida. Para leer con un café y sentirme sabio un rato."},
@@ -369,6 +398,33 @@ function show(){
 $("seg").addEventListener("click",e=>{const t=e.target.closest("button");if(t){bSel=t.dataset.b;show()}});
 addEventListener("hashchange",()=>{show();scrollTo(0,0)});
 show();refresh();
+// 🎄 Navidad: se enciende sola del 1 de diciembre al 6 de enero (Reyes) y luego se quita sola
+{
+const d=new Date(),m=d.getMonth(),dd=d.getDate();
+if(m===11||(m===0&&dd<=6)){
+ document.documentElement.classList.add("xmas");
+ const COLS=["#ffd60a","#ff3b30","#34c759","#0a84ff","#ff9f0a","#bf5af2"];
+ const lights=host=>{
+  const el=document.createElement("div");el.className="lights";el.setAttribute("aria-hidden","true");host.prepend(el);
+  const draw=()=>{
+   const w=el.clientWidth||innerWidth,segs=Math.max(3,Math.round(w/260)),per=Math.max(4,Math.round(w/segs/44));
+   const H=46,top=4,sag=26;let p="";
+   for(let s=0;s<segs;s++){const x0=s/segs*100,x1=(s+1)/segs*100;p+=`M${x0} ${top} Q${(x0+x1)/2} ${top+sag*2} ${x1} ${top} `}
+   let b="";
+   for(let s=0;s<segs;s++)for(let k=1;k<per;k++){
+    const t=k/per,x=(s+t)/segs*100,y=top+sag*2*2*t*(1-t)*1,slope=(1-2*t);
+    const c=COLS[(s*per+k)%COLS.length];
+    b+=`<span class="bulb" style="left:${x}%;top:${y+3}px;--b:${c};--r:${(slope*28).toFixed(0)}deg;--d:${(-Math.random()*2.6).toFixed(2)}s"></span>`}
+   el.innerHTML=`<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${p}"/></svg>`+b};
+  draw();let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(draw,150)})};
+ lights($("intro"));lights(document.querySelector(".hero"));
+ const DEER=`<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#7a5233" stroke-width="5" stroke-linecap="round" fill="none"><path d="M46 44C40 30 32 22 22 12M34 28 19 30M28 20 30 7M74 44C80 30 88 22 98 12M86 28 101 30M92 20 90 7"/></g><ellipse cx="33" cy="54" rx="11" ry="5.5" fill="#9c6a45" transform="rotate(-24 33 54)"/><ellipse cx="87" cy="54" rx="11" ry="5.5" fill="#9c6a45" transform="rotate(24 87 54)"/><ellipse cx="60" cy="70" rx="25" ry="29" fill="#a8714a"/><ellipse cx="60" cy="88" rx="17" ry="13" fill="#d4a37c"/><circle cx="50" cy="64" r="3.4" fill="#1d1d1f"/><circle cx="70" cy="64" r="3.4" fill="#1d1d1f"/><circle cx="51" cy="63" r="1" fill="#fff"/><circle cx="71" cy="63" r="1" fill="#fff"/><circle class="nose" cx="60" cy="82" r="7.5" fill="#ff3b30"/></svg>`;
+ const TREE=`<svg viewBox="0 0 100 132" aria-hidden="true"><rect x="44" y="108" width="12" height="18" rx="3" fill="#8a5a3b"/><g stroke-linejoin="round" stroke-width="10"><path d="M50 14 78 50H22Z" fill="#34c759" stroke="#34c759"/><path d="M50 40 86 80H14Z" fill="#2bb36a" stroke="#2bb36a"/><path d="M50 66 94 108H6Z" fill="#1f9d55" stroke="#1f9d55"/></g><g><circle cx="40" cy="48" r="3.6" fill="#ffd60a" class="tw"/><circle cx="64" cy="74" r="3.6" fill="#ff3b30" style="color:#ff3b30;animation-delay:-.7s" class="tw"/><circle cx="34" cy="96" r="3.6" fill="#0a84ff" style="color:#0a84ff;animation-delay:-1.4s" class="tw"/><circle cx="70" cy="100" r="3.6" fill="#ffd60a" style="color:#ffd60a;animation-delay:-.3s" class="tw"/><circle cx="52" cy="84" r="3" fill="#fff" style="color:#fff;animation-delay:-1.9s" class="tw"/></g><path class="xstar" d="M50 0l3.8 7.7 8.5 1.2-6.2 6 1.5 8.4L50 19.3l-7.6 4 1.5-8.4-6.2-6 8.5-1.2Z" fill="#ffd60a"/></svg>`;
+ const ph=document.querySelector(".photo");
+ ph.insertAdjacentHTML("beforeend",`<div class="xdeer">${DEER}</div><div class="xtree">${TREE}</div>`);
+ document.querySelector("footer").insertAdjacentHTML("afterbegin",`<div class="xpeek" aria-hidden="true">${DEER}</div>`);
+}
+}
 }
 </script>
 </body>
